@@ -1,6 +1,7 @@
 import { type FC, type FormEvent, useState } from 'react'
 import Button from '@/components/ui/Button'
 import FormField from '@/components/ui/FormField'
+import Toast from '@/components/ui/Toast'
 import Input from '@/components/ui/Input'
 import Table, {
   TableBody,
@@ -15,6 +16,7 @@ import { useActiveOrganizationId } from '@/features/organizations/hooks/use-acti
 import { useListProjects } from '@/features/projects/hooks/use-list-projects'
 import type { Project } from '@/features/projects/api/project-api.types'
 import { describeProjectsLoadError } from '@/features/projects/projects-errors'
+import CreateProjectDialog from '@/features/projects/CreateProjectDialog'
 import {
   $ErrorPanel,
   $ErrorTitle,
@@ -30,6 +32,7 @@ import {
   $SearchForm,
   $Title,
   $Toolbar,
+  $ToolbarActions,
 } from './ProjectsPage.sc'
 
 const PAGE_SIZE = 20
@@ -47,6 +50,8 @@ const ProjectsPage: FC = () => {
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
+  const [createdProjectName, setCreatedProjectName] = useState<string>()
   const projectsQuery = useListProjects(activeOrganizationId, {
     page,
     limit: PAGE_SIZE,
@@ -99,6 +104,11 @@ const ProjectsPage: FC = () => {
           </$SearchField>
           <Button type="submit">Search</Button>
         </$SearchForm>
+        <$ToolbarActions>
+          <Button type="button" onClick={() => setIsCreateDialogOpen(true)}>
+            Create project
+          </Button>
+        </$ToolbarActions>
       </$Toolbar>
 
       {projectsQuery.isPending ? (
@@ -180,6 +190,22 @@ const ProjectsPage: FC = () => {
           </$Pagination>
         </>
       )}
+      {isCreateDialogOpen ? (
+        <CreateProjectDialog
+          open
+          onClose={() => setIsCreateDialogOpen(false)}
+          organizationId={activeOrganizationId ?? ''}
+          onCreated={(project) => setCreatedProjectName(project.name)}
+        />
+      ) : null}
+      <Toast
+        open={Boolean(createdProjectName)}
+        onClose={() => setCreatedProjectName(undefined)}
+        title="Project created"
+        variant="success"
+      >
+        {createdProjectName}
+      </Toast>
     </$Page>
   )
 }

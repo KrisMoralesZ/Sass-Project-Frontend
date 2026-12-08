@@ -65,6 +65,12 @@ export const $SearchField = styled.div`
   flex: 1;
 `
 
+export const $ToolbarActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.sm};
+`
+
 export const $Message = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.colors.textMuted};
