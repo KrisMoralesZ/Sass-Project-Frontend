@@ -43,7 +43,8 @@ export function mapProjectCreateApiError(error: unknown): {
   if (error.code === ErrorCode.FORBIDDEN) {
     return {
       fieldErrors: {},
-      formError: 'You do not have permission to create projects in this workspace.',
+      formError:
+        'You do not have permission to create projects in this workspace.',
     }
   }
 

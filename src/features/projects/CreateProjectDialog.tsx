@@ -1,4 +1,11 @@
-import { type ChangeEvent, type FC, type FormEvent, useEffect, useRef, useState } from 'react'
+import {
+  type ChangeEvent,
+  type FC,
+  type FormEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import Button from '@/components/ui/Button'
 import Dialog from '@/components/ui/Dialog'
 import FormField from '@/components/ui/FormField'
@@ -96,17 +103,31 @@ const CreateProjectDialog: FC<ICreateProjectDialog> = ({
       closeOnEscape={!isSubmitting}
       footer={
         <>
-          <Button type="button" variant="ghost" onClick={onClose} disabled={isSubmitting}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={onClose}
+            disabled={isSubmitting}
+          >
             Cancel
           </Button>
-          <Button type="submit" form="create-project-form" loading={isSubmitting}>
+          <Button
+            type="submit"
+            form="create-project-form"
+            loading={isSubmitting}
+          >
             Create project
           </Button>
         </>
       }
     >
       <$Form id="create-project-form" onSubmit={handleCreate} noValidate>
-        <FormField label="Project name" htmlFor="project-name" required error={fieldErrors.name}>
+        <FormField
+          label="Project name"
+          htmlFor="project-name"
+          required
+          error={fieldErrors.name}
+        >
           <Input
             id="project-name"
             value={values.name}

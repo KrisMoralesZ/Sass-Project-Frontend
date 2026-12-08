@@ -8,9 +8,11 @@ import {
 
 describe('project creation settings', () => {
   it('requires a name and enforces field lengths', () => {
-    expect(validateProjectCreateValues({ name: ' ', description: '' })).toEqual({
-      name: 'Project name is required.',
-    })
+    expect(validateProjectCreateValues({ name: ' ', description: '' })).toEqual(
+      {
+        name: 'Project name is required.',
+      },
+    )
 
     expect(
       validateProjectCreateValues({
