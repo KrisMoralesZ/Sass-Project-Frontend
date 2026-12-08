@@ -72,9 +72,7 @@ describe('ProjectsPage', () => {
     renderPage()
 
     expect(screen.getByRole('cell', { name: project.name })).toBeTruthy()
-    expect(
-      screen.getByRole('cell', { name: project.description }),
-    ).toBeTruthy()
+    expect(screen.getByRole('cell', { name: project.description })).toBeTruthy()
     expect(screen.getByRole('cell', { name: 'Active' })).toBeTruthy()
     expect(screen.getByText('1 project')).toBeTruthy()
   })
@@ -120,8 +118,9 @@ describe('ProjectsPage', () => {
       null,
       expect.objectContaining({ page: 1 }),
     )
-    expect(screen.getByText('Select a workspace to view its projects.'))
-      .toBeTruthy()
+    expect(
+      screen.getByText('Select a workspace to view its projects.'),
+    ).toBeTruthy()
     expect(screen.queryByRole('table')).toBeNull()
   })
 

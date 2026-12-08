@@ -7,10 +7,8 @@ export function getProject(projectId: string) {
   return apiClient.get<Project>(`/projects/${projectId}`)
 }
 
-export const projectQueryKey = (
-  organizationId: string,
-  projectId: string,
-) => ['projects', organizationId, projectId] as const
+export const projectQueryKey = (organizationId: string, projectId: string) =>
+  ['projects', organizationId, projectId] as const
 
 export const projectQueryOptions = (
   organizationId: string,

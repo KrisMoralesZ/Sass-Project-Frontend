@@ -82,10 +82,7 @@ describe('project API helpers', () => {
     vi.mocked(apiClient.patch).mockResolvedValue(project)
 
     await expect(updateProject('project-1', request)).resolves.toEqual(project)
-    expect(apiClient.patch).toHaveBeenCalledWith(
-      '/projects/project-1',
-      request,
-    )
+    expect(apiClient.patch).toHaveBeenCalledWith('/projects/project-1', request)
   })
 
   it('deletes a project through the 204 endpoint', async () => {

@@ -39,9 +39,7 @@ describe('describeProjectsLoadError', () => {
       ).title,
     ).toBe('You cannot view these projects')
 
-    expect(
-      describeProjectsLoadError(new Error('Network down')),
-    ).toEqual({
+    expect(describeProjectsLoadError(new Error('Network down'))).toEqual({
       title: 'Projects could not be loaded',
       message: 'Network down',
     })
