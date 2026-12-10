@@ -47,3 +47,43 @@ export function describeProjectsLoadError(error: unknown): ProjectsLoadError {
       }
   }
 }
+
+export function describeProjectDetailLoadError(error: unknown): ProjectsLoadError {
+  if (!isApiError(error)) {
+    return {
+      title: 'Project could not be loaded',
+      message: getApiErrorMessage(error),
+    }
+  }
+
+  switch (error.code) {
+    case ErrorCode.TENANT_ORGANIZATION_REQUIRED:
+      return {
+        title: 'Select a workspace',
+        message: 'Choose a workspace to view this project.',
+      }
+    case ErrorCode.TENANT_ORGANIZATION_FORBIDDEN:
+      return {
+        title: 'This workspace is unavailable',
+        message:
+          'You do not have access to this workspace. Choose another workspace.',
+      }
+    case ErrorCode.RESOURCE_NOT_FOUND:
+      return {
+        title: 'Project not found',
+        message:
+          'This project may have been deleted or does not belong to the active workspace.',
+      }
+    case ErrorCode.FORBIDDEN:
+      return {
+        title: 'You cannot view this project',
+        message:
+          'You do not have permission to read projects in this workspace.',
+      }
+    default:
+      return {
+        title: 'Project could not be loaded',
+        message: getApiErrorMessage(error),
+      }
+  }
+}
