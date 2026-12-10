@@ -12,6 +12,7 @@ import NotFoundPage from '@/pages/NotFoundPage'
 import OrganizationSettingsPage from '@/pages/OrganizationSettingsPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProfilePage from '@/pages/ProfilePage'
+import ProjectsPage from '@/pages/ProjectsPage'
 import RequireAuth from './RequireAuth'
 import RequireGuest from './RequireGuest'
 import RequireOrganization from './RequireOrganization'
@@ -41,15 +42,7 @@ const AppRoutes: FC = () => {
           <Route path={paths.profile} element={<ProfilePage />} />
           <Route element={<RequireOrganization />}>
             <Route path={paths.home} element={<HomePage />} />
-            <Route
-              path={paths.projects}
-              element={
-                <PlaceholderPage
-                  title="Projects"
-                  description="Project list and CRUD UI land in Phase 4."
-                />
-              }
-            />
+            <Route path={paths.projects} element={<ProjectsPage />} />
             <Route
               path={paths.boards}
               element={
