@@ -13,6 +13,7 @@ import OrganizationSettingsPage from '@/pages/OrganizationSettingsPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import ProfilePage from '@/pages/ProfilePage'
 import ProjectsPage from '@/pages/ProjectsPage'
+import ProjectDetailPage from '@/pages/ProjectDetailPage'
 import RequireAuth from './RequireAuth'
 import RequireGuest from './RequireGuest'
 import RequireOrganization from './RequireOrganization'
@@ -43,6 +44,10 @@ const AppRoutes: FC = () => {
           <Route element={<RequireOrganization />}>
             <Route path={paths.home} element={<HomePage />} />
             <Route path={paths.projects} element={<ProjectsPage />} />
+            <Route
+              path={paths.projectDetail}
+              element={<ProjectDetailPage />}
+            />
             <Route
               path={paths.boards}
               element={
