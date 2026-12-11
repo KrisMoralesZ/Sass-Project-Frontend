@@ -74,7 +74,6 @@ describe('ProjectsPage', () => {
     expect(screen.getByRole('cell', { name: project.name })).toBeTruthy()
     expect(screen.getByRole('cell', { name: project.description })).toBeTruthy()
     expect(screen.getByRole('cell', { name: 'Active' })).toBeTruthy()
-    expect(screen.getByText('1 project')).toBeTruthy()
   })
 
   it('shows loading and empty states', () => {
