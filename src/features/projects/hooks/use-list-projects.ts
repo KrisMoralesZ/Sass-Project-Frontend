@@ -1,13 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  projectsQueryOptions,
-  type ListProjectsQuery,
-} from '../api/list-projects'
+import { projectsQueryOptions } from '../api/list-projects'
 
 /** Paginated projects for the active organization; idle without tenant context. */
 export const useListProjects = (
   organizationId: string | null,
-  query?: ListProjectsQuery,
+  query?: Parameters<typeof projectsQueryOptions>[1],
 ) =>
   useQuery({
     ...projectsQueryOptions(organizationId ?? '', query),
