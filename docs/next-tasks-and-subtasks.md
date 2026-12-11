@@ -471,7 +471,7 @@ Subtasks:
 
 - [x] **4.1.1** Add typed project API helpers and Query options under `features/projects/`, mirroring the backend DTOs and response shapes
 - [x] **4.1.2** Build the organization-scoped project list with loading, empty, error, and forbidden states
-- [ ] **4.1.3** Add project creation form with client validation and backend validation/conflict feedback
+- [x] **4.1.3** Add project creation form with client validation and backend validation/conflict feedback
 - [ ] **4.1.4** Build project detail and edit flows, including update validation and error feedback
 - [ ] **4.1.5** Add project deletion confirmation and gate destructive actions with `usePermission('project:delete')` or the matching backend role helper
 - [ ] **4.1.6** Scope project Query keys and requests to the active organization; clear or invalidate project data when the organization changes
