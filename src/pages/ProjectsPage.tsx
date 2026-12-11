@@ -1,4 +1,5 @@
 import { type FC, type FormEvent, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Button from '@/components/ui/Button'
 import FormField from '@/components/ui/FormField'
 import Toast from '@/components/ui/Toast'
@@ -17,6 +18,7 @@ import { useListProjects } from '@/features/projects/hooks/use-list-projects'
 import type { Project } from '@/features/projects/api/project-api.types'
 import { describeProjectsLoadError } from '@/features/projects/projects-errors'
 import CreateProjectDialog from '@/features/projects/CreateProjectDialog'
+import { paths } from '@/routes/paths'
 import {
   $ErrorPanel,
   $ErrorTitle,
@@ -143,7 +145,16 @@ const ProjectsPage: FC = () => {
               ) : (
                 projectsQuery.data.items.map((project) => (
                   <TableRow key={project.id}>
-                    <TableCell>{project.name}</TableCell>
+                    <TableCell>
+                      <Link
+                        to={paths.projectDetail.replace(
+                          ':projectId',
+                          project.id,
+                        )}
+                      >
+                        {project.name}
+                      </Link>
+                    </TableCell>
                     <TableCell>
                       {project.description || 'No description'}
                     </TableCell>

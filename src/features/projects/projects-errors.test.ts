@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/lib/api/api-error'
 import { ErrorCode } from '@/types/error-code'
-import { describeProjectsLoadError } from './projects-errors'
+import {
+  describeProjectDetailLoadError,
+  describeProjectsLoadError,
+} from './projects-errors'
 
 function apiError(code: ErrorCode, message: string, statusCode = 403) {
   return new ApiError({ code, message, statusCode })
@@ -30,6 +33,20 @@ describe('describeProjectsLoadError', () => {
         ),
       ).title,
     ).toBe('This workspace is unavailable')
+  })
+
+  it('distinguishes project detail not-found and forbidden states', () => {
+    expect(
+      describeProjectDetailLoadError(
+        apiError(ErrorCode.RESOURCE_NOT_FOUND, 'Project not found', 404),
+      ).title,
+    ).toBe('Project not found')
+
+    expect(
+      describeProjectDetailLoadError(
+        apiError(ErrorCode.FORBIDDEN, 'Missing project:read permission.'),
+      ).title,
+    ).toBe('You cannot view this project')
   })
 
   it('explains forbidden project access and falls back to API error messaging', () => {

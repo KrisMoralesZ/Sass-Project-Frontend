@@ -13,6 +13,7 @@ describe('paths', () => {
       inviteAccept: '/invites/accept',
       settings: '/settings',
       projects: '/projects',
+      projectDetail: '/projects/:projectId',
       boards: '/boards',
       createOrganization: '/organizations/new',
     })
