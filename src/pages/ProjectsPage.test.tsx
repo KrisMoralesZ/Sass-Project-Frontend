@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/lib/api/api-error'
 import { useActiveOrganizationId } from '@/features/organizations/hooks/use-active-organization-id'
@@ -42,9 +43,11 @@ const response = {
 
 function renderPage() {
   return render(
-    <AppThemeProvider>
-      <ProjectsPage />
-    </AppThemeProvider>,
+    <MemoryRouter>
+      <AppThemeProvider>
+        <ProjectsPage />
+      </AppThemeProvider>
+    </MemoryRouter>,
   )
 }
 
@@ -91,9 +94,11 @@ describe('ProjectsPage', () => {
 
     mockReadyQuery({ data: { ...response, items: [] } })
     rerender(
-      <AppThemeProvider>
-        <ProjectsPage />
-      </AppThemeProvider>,
+      <MemoryRouter>
+        <AppThemeProvider>
+          <ProjectsPage />
+        </AppThemeProvider>
+      </MemoryRouter>,
     )
 
     expect(
