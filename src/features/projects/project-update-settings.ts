@@ -13,7 +13,9 @@ export interface ProjectUpdateValues {
 }
 
 export type ProjectUpdateField = keyof ProjectUpdateValues
-export type ProjectUpdateFieldErrors = Partial<Record<ProjectUpdateField, string>>
+export type ProjectUpdateFieldErrors = Partial<
+  Record<ProjectUpdateField, string>
+>
 
 export function validateProjectUpdateValues(values: ProjectUpdateValues) {
   const errors: ProjectUpdateFieldErrors = {}
@@ -65,8 +67,7 @@ export function mapProjectUpdateApiError(error: unknown): {
   if (error.code === ErrorCode.RESOURCE_NOT_FOUND) {
     return {
       fieldErrors: {},
-      formError:
-        'This project is no longer available in the active workspace.',
+      formError: 'This project is no longer available in the active workspace.',
     }
   }
 

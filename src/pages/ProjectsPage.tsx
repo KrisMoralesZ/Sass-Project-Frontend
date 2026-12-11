@@ -146,7 +146,12 @@ const ProjectsPage: FC = () => {
                 projectsQuery.data.items.map((project) => (
                   <TableRow key={project.id}>
                     <TableCell>
-                      <Link to={paths.projectDetail.replace(':projectId', project.id)}>
+                      <Link
+                        to={paths.projectDetail.replace(
+                          ':projectId',
+                          project.id,
+                        )}
+                      >
                         {project.name}
                       </Link>
                     </TableCell>

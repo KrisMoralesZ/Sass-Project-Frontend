@@ -44,10 +44,7 @@ const AppRoutes: FC = () => {
           <Route element={<RequireOrganization />}>
             <Route path={paths.home} element={<HomePage />} />
             <Route path={paths.projects} element={<ProjectsPage />} />
-            <Route
-              path={paths.projectDetail}
-              element={<ProjectDetailPage />}
-            />
+            <Route path={paths.projectDetail} element={<ProjectDetailPage />} />
             <Route
               path={paths.boards}
               element={

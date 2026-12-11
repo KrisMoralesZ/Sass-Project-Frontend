@@ -48,7 +48,9 @@ export function describeProjectsLoadError(error: unknown): ProjectsLoadError {
   }
 }
 
-export function describeProjectDetailLoadError(error: unknown): ProjectsLoadError {
+export function describeProjectDetailLoadError(
+  error: unknown,
+): ProjectsLoadError {
   if (!isApiError(error)) {
     return {
       title: 'Project could not be loaded',

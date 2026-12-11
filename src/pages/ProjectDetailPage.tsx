@@ -1,4 +1,10 @@
-import { type ChangeEvent, type FC, type FormEvent, useEffect, useState } from 'react'
+import {
+  type ChangeEvent,
+  type FC,
+  type FormEvent,
+  useEffect,
+  useState,
+} from 'react'
 import { useParams } from 'react-router-dom'
 import Button from '@/components/ui/Button'
 import FormField from '@/components/ui/FormField'
@@ -10,7 +16,6 @@ import { OrganizationPermission } from '@/features/organizations/permissions/org
 import { OrganizationRole } from '@/features/organizations/permissions/organization-role'
 import { useProject } from '@/features/projects/hooks/use-project'
 import { useUpdateProject } from '@/features/projects/hooks/use-update-project'
-import type { ProjectStatus } from '@/features/projects/api/project-api.types'
 import {
   PROJECT_DESCRIPTION_MAX_LENGTH,
   PROJECT_NAME_MAX_LENGTH,
@@ -127,10 +132,16 @@ const ProjectDetailPage: FC = () => {
 
   const updateField =
     (field: keyof ProjectUpdateValues) =>
-    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    (
+      event: ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >,
+    ) => {
       const value = event.target.value as ProjectUpdateValues[typeof field]
       setValues((current) =>
-        current ? ({ ...current, [field]: value } as ProjectUpdateValues) : current,
+        current
+          ? ({ ...current, [field]: value } as ProjectUpdateValues)
+          : current,
       )
       setFieldErrors((current) => {
         if (!current[field]) return current
@@ -153,7 +164,9 @@ const ProjectDetailPage: FC = () => {
     updateProject.mutate(
       {
         name: values.name.trim(),
-        description: values.description.trim() ? values.description.trim() : null,
+        description: values.description.trim()
+          ? values.description.trim()
+          : null,
         status: values.status,
       },
       {
@@ -177,21 +190,39 @@ const ProjectDetailPage: FC = () => {
       {header}
       <$Card>
         <$Meta>
-          <$MetaItem><dt>Project ID</dt><dd>{project.id}</dd></$MetaItem>
-          <$MetaItem><dt>Owner ID</dt><dd>{project.ownerId}</dd></$MetaItem>
-          <$MetaItem><dt>Created</dt><dd>{formatDate(project.createdAt)}</dd></$MetaItem>
-          <$MetaItem><dt>Updated</dt><dd>{formatDate(project.updatedAt)}</dd></$MetaItem>
+          <$MetaItem>
+            <dt>Project ID</dt>
+            <dd>{project.id}</dd>
+          </$MetaItem>
+          <$MetaItem>
+            <dt>Owner ID</dt>
+            <dd>{project.ownerId}</dd>
+          </$MetaItem>
+          <$MetaItem>
+            <dt>Created</dt>
+            <dd>{formatDate(project.createdAt)}</dd>
+          </$MetaItem>
+          <$MetaItem>
+            <dt>Updated</dt>
+            <dd>{formatDate(project.updatedAt)}</dd>
+          </$MetaItem>
         </$Meta>
       </$Card>
 
       <$Card>
         {!canUpdate ? (
           <$ReadOnlyNotice>
-            You can view this project, but only its owner or organization admins and owners can update it.
+            You can view this project, but only its owner or organization admins
+            and owners can update it.
           </$ReadOnlyNotice>
         ) : null}
         <$Form onSubmit={handleSubmit} noValidate>
-          <FormField label="Project name" htmlFor="project-detail-name" required error={fieldErrors.name}>
+          <FormField
+            label="Project name"
+            htmlFor="project-detail-name"
+            required
+            error={fieldErrors.name}
+          >
             <Input
               id="project-detail-name"
               value={values.name}
@@ -215,7 +246,11 @@ const ProjectDetailPage: FC = () => {
               disabled={!canUpdate || updateProject.isPending}
             />
           </FormField>
-          <FormField label="Status" htmlFor="project-detail-status" error={fieldErrors.status}>
+          <FormField
+            label="Status"
+            htmlFor="project-detail-status"
+            error={fieldErrors.status}
+          >
             <$Select
               id="project-detail-status"
               value={values.status}
