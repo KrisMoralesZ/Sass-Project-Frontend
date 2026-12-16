@@ -475,7 +475,7 @@ Subtasks:
 - [x] **4.1.4** Build project detail and edit flows, including update validation and error feedback
 - [x] **4.1.5** Add project deletion confirmation and gate destructive actions with `usePermission('project:delete')` or the matching backend role helper
 - [x] **4.1.6** Scope project Query keys and requests to the active organization; clear or invalidate project data when the organization changes
-- [ ] **4.1.7** Add Storybook stories for project list and form states (default, empty, loading, validation/API error, and permission-restricted)
+- [x] **4.1.7** Add Storybook stories for project list and form states (default, empty, loading, validation/API error, and permission-restricted)
 
 Acceptance criteria:
 
