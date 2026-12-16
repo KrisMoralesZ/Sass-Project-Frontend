@@ -127,7 +127,7 @@ function mockScenario(scenario: Scenario) {
       role !== OrganizationRole.VIEWER &&
       (permission !== OrganizationPermission.PROJECT_DELETE ||
         role === OrganizationRole.ADMIN ||
-        role === OrganizationRole.OWNER),
+        scenario === 'owner'),
   }))
 
   if (scenario === 'save-success') {
