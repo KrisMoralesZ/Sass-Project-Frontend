@@ -30,7 +30,11 @@ const OrganizationSwitcher: FC = () => {
       setActiveOrganizationId(nextOrgId)
       void queryClient.invalidateQueries({
         predicate: (query) =>
-          query.queryKey[0] === 'organizations' &&
+          (query.queryKey[0] === 'organizations' ||
+            query.queryKey[0] === 'projects' ||
+            query.queryKey[0] === 'boards' ||
+            query.queryKey[0] === 'issues' ||
+            query.queryKey[0] === 'members') &&
           typeof query.queryKey[1] === 'string',
       })
     }
