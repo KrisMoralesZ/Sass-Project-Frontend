@@ -5,7 +5,7 @@ import {
   useEffect,
   useState,
 } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import Button from '@/components/ui/Button'
 import FormField from '@/components/ui/FormField'
 import Input from '@/components/ui/Input'
@@ -16,6 +16,8 @@ import { OrganizationPermission } from '@/features/organizations/permissions/org
 import { OrganizationRole } from '@/features/organizations/permissions/organization-role'
 import { useProject } from '@/features/projects/hooks/use-project'
 import { useUpdateProject } from '@/features/projects/hooks/use-update-project'
+import { useDeleteProject } from '@/features/projects/hooks/use-delete-project'
+import DeleteProjectControl from '@/features/projects/DeleteProjectControl'
 import {
   PROJECT_DESCRIPTION_MAX_LENGTH,
   PROJECT_NAME_MAX_LENGTH,
@@ -55,11 +57,14 @@ const formatDate = (value: string) =>
   )
 
 const ProjectDetailPage: FC = () => {
+  const navigate = useNavigate()
   const { projectId = '' } = useParams<{ projectId: string }>()
   const activeOrganizationId = useActiveOrganizationId()
   const projectQuery = useProject(projectId)
   const updateProject = useUpdateProject(activeOrganizationId ?? '', projectId)
+  const deleteProject = useDeleteProject(activeOrganizationId ?? '', projectId)
   const projectUpdate = usePermission(OrganizationPermission.PROJECT_UPDATE)
+  const projectDelete = usePermission(OrganizationPermission.PROJECT_DELETE)
   const [values, setValues] = useState<ProjectUpdateValues | null>(null)
   const [fieldErrors, setFieldErrors] = useState<ProjectUpdateFieldErrors>({})
   const [formError, setFormError] = useState<string>()
@@ -289,6 +294,23 @@ const ProjectDetailPage: FC = () => {
           </$Actions>
         </$Form>
       </$Card>
+
+      <DeleteProjectControl
+        projectName={project.name}
+        canDelete={projectDelete.allowed}
+        isDeleting={deleteProject.isPending}
+        error={
+          deleteProject.isError
+            ? deleteProject.error
+            : projectDelete.isError
+              ? projectDelete.error
+              : undefined
+        }
+        onDelete={async () => {
+          await deleteProject.mutateAsync()
+          await navigate(paths.projects, { replace: true })
+        }}
+      />
 
       <$BackLink to={paths.projects}>Back to projects</$BackLink>
       <Toast

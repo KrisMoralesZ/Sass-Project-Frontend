@@ -22,6 +22,35 @@ describe('project creation settings', () => {
     ).toHaveProperty('name')
   })
 
+  it('accepts valid values and maps tenant and validation failures', () => {
+    expect(
+      validateProjectCreateValues({
+        name: 'Website redesign',
+        description: 'Refresh the public website.',
+      }),
+    ).toEqual({})
+
+    expect(
+      mapProjectCreateApiError(
+        new ApiError({
+          code: ErrorCode.TENANT_ORGANIZATION_REQUIRED,
+          statusCode: 400,
+          message: 'Organization is required',
+        }),
+      ).formError,
+    ).toContain('workspace')
+
+    expect(
+      mapProjectCreateApiError(
+        new ApiError({
+          code: ErrorCode.VALIDATION_FAILED,
+          statusCode: 400,
+          message: 'name must be longer than or equal to 1 characters',
+        }),
+      ).fieldErrors.name,
+    ).toContain('valid project name')
+  })
+
   it('maps forbidden and conflict failures', () => {
     expect(
       mapProjectCreateApiError(

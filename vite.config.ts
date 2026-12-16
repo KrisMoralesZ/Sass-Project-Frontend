@@ -15,6 +15,7 @@ const coverageExclude = [
   'src/**/*.test.{ts,tsx}',
   'src/**/*.spec.{ts,tsx}',
   'src/**/*.d.ts',
+  'src/**/*.sc.ts',
   'src/**/*.sc.tsx',
   'src/main.tsx',
   'src/types/**',

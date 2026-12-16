@@ -3,11 +3,13 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, userEvent, waitFor } from 'storybook/test'
 import { vi } from 'vitest'
 import { OrganizationRole } from '@/features/organizations/permissions/organization-role'
+import { OrganizationPermission } from '@/features/organizations/permissions/organization-permission'
 import { useActiveOrganizationId } from '@/features/organizations/hooks/use-active-organization-id'
 import { usePermission } from '@/features/organizations/hooks/use-permission'
 import type { Project } from '@/features/projects/api/project-api.types'
 import { useProject } from '@/features/projects/hooks/use-project'
 import { useUpdateProject } from '@/features/projects/hooks/use-update-project'
+import { useDeleteProject } from '@/features/projects/hooks/use-delete-project'
 import { ApiError } from '@/lib/api/api-error'
 import { ErrorCode } from '@/types/error-code'
 import AppThemeProvider from '@/styles/AppThemeProvider'
@@ -27,6 +29,10 @@ vi.mock('@/features/projects/hooks/use-project', () => ({
 
 vi.mock('@/features/projects/hooks/use-update-project', () => ({
   useUpdateProject: vi.fn(),
+}))
+
+vi.mock('@/features/projects/hooks/use-delete-project', () => ({
+  useDeleteProject: vi.fn(),
 }))
 
 const project: Project = {
@@ -105,19 +111,24 @@ function mockScenario(scenario: Scenario) {
           }) as unknown as ReturnType<typeof useProject>,
   )
 
-  vi.mocked(usePermission).mockReturnValue({
+  const role =
+    scenario === 'read-only'
+      ? OrganizationRole.VIEWER
+      : scenario === 'owner'
+        ? OrganizationRole.MEMBER
+        : OrganizationRole.ADMIN
+  vi.mocked(usePermission).mockImplementation((permission) => ({
     isPending: false,
     isError: false,
     error: null,
-    role:
-      scenario === 'read-only'
-        ? OrganizationRole.VIEWER
-        : scenario === 'owner'
-          ? OrganizationRole.MEMBER
-          : OrganizationRole.ADMIN,
+    role,
     memberUserId: scenario === 'owner' ? project.ownerId : 'user-2',
-    allowed: scenario !== 'read-only',
-  })
+    allowed:
+      role !== OrganizationRole.VIEWER &&
+      (permission !== OrganizationPermission.PROJECT_DELETE ||
+        role === OrganizationRole.ADMIN ||
+        scenario === 'owner'),
+  }))
 
   if (scenario === 'save-success') {
     mutation.mockImplementation((_body, options) => {
@@ -155,6 +166,13 @@ function mockScenario(scenario: Scenario) {
     isError: scenario === 'save-validation' || scenario === 'save-forbidden',
     error: null,
   } as unknown as ReturnType<typeof useUpdateProject>)
+
+  vi.mocked(useDeleteProject).mockReturnValue({
+    mutateAsync: vi.fn().mockResolvedValue(undefined),
+    isPending: false,
+    isError: false,
+    error: null,
+  } as unknown as ReturnType<typeof useDeleteProject>)
 }
 
 const meta = {
