@@ -46,6 +46,15 @@ const AppRoutes: FC = () => {
             <Route path={paths.projects} element={<ProjectsPage />} />
             <Route path={paths.projectDetail} element={<ProjectDetailPage />} />
             <Route
+              path={paths.projectBoards}
+              element={
+                <PlaceholderPage
+                  title="Project boards"
+                  description="Project board views land in Phase 5."
+                />
+              }
+            />
+            <Route
               path={paths.boards}
               element={
                 <PlaceholderPage

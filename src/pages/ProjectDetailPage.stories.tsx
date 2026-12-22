@@ -374,3 +374,11 @@ export const BackToProjects: Story = {
     ).toHaveAttribute('href', '/projects')
   },
 }
+
+export const ProjectBoardsLink: Story = {
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('link', { name: 'View project boards' }),
+    ).toHaveAttribute('href', '/projects/project-1/boards')
+  },
+}

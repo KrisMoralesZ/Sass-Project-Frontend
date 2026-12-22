@@ -9,6 +9,7 @@ export const paths = {
   settings: '/settings',
   projects: '/projects',
   projectDetail: '/projects/:projectId',
+  projectBoards: '/projects/:projectId/boards',
   boards: '/boards',
   createOrganization: '/organizations/new',
 } as const
