@@ -115,6 +115,13 @@ Treat project errors distinctly:
 Project API helpers live under `src/features/projects/api/` and must continue
 to use `apiClient` with organization-qualified TanStack Query keys.
 
+Project list and detail keys include the active organization id. When the
+organization switcher changes workspaces, organization-scoped project queries
+including `['projects', organizationId, projectId]` are invalidated before the
+new workspace data is fetched. Project routes remain under
+`RequireOrganization`, so navigation cannot fetch project data without an
+active tenant context.
+
 ## Smoke helper
 
 A minimal live call lives at `src/features/auth/api/get-current-user.ts` for Phase 1 to reuse (`GET /auth/me`). Do not wire it into screens until auth UI lands.

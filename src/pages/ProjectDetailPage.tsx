@@ -219,9 +219,7 @@ const ProjectDetailPage: FC = () => {
             <dd>{formatDate(project.updatedAt)}</dd>
           </$MetaItem>
         </$Meta>
-        <$BackLink
-          to={paths.projectBoards.replace(':projectId', project.id)}
-        >
+        <$BackLink to={paths.projectBoards.replace(':projectId', project.id)}>
           View project boards
         </$BackLink>
       </$Card>
