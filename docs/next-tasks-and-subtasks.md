@@ -487,7 +487,7 @@ Acceptance criteria:
 
 Subtasks:
 
-- [ ] **4.2.1** Reflect backend project visibility rules in list and detail access states; handle forbidden and not-found responses distinctly
+- [x] **4.2.1** Reflect backend project visibility rules in list and detail access states; handle forbidden and not-found responses distinctly
 - [ ] **4.2.2** Add project routes and deep links from the organization shell to project detail and its boards
 - [ ] **4.2.3** Preserve tenant context during project navigation and avoid rendering stale project data after organization switches
 

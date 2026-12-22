@@ -15,7 +15,10 @@ import Table, {
 } from '@/components/ui/Table'
 import { useActiveOrganizationId } from '@/features/organizations/hooks/use-active-organization-id'
 import { useListProjects } from '@/features/projects/hooks/use-list-projects'
-import type { Project } from '@/features/projects/api/project-api.types'
+import type {
+  Project,
+  ProjectStatus,
+} from '@/features/projects/api/project-api.types'
 import { describeProjectsLoadError } from '@/features/projects/projects-errors'
 import CreateProjectDialog from '@/features/projects/CreateProjectDialog'
 import { paths } from '@/routes/paths'
@@ -32,6 +35,7 @@ import {
   $PaginationSummary,
   $SearchField,
   $SearchForm,
+  $StatusSelect,
   $Title,
   $Toolbar,
   $ToolbarActions,
@@ -51,6 +55,7 @@ const ProjectsPage: FC = () => {
   const activeOrganizationId = useActiveOrganizationId()
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
+  const [status, setStatus] = useState<ProjectStatus>('ACTIVE')
   const [page, setPage] = useState(1)
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [createdProjectName, setCreatedProjectName] = useState<string>()
@@ -58,6 +63,7 @@ const ProjectsPage: FC = () => {
     page,
     limit: PAGE_SIZE,
     search: search || undefined,
+    status,
     sortBy: 'createdAt',
     sortOrder: 'DESC',
   })
@@ -104,6 +110,19 @@ const ProjectsPage: FC = () => {
               />
             </FormField>
           </$SearchField>
+          <FormField label="Project status" htmlFor="project-status">
+            <$StatusSelect
+              id="project-status"
+              value={status}
+              onChange={(event) => {
+                setStatus(event.target.value as ProjectStatus)
+                setPage(1)
+              }}
+            >
+              <option value="ACTIVE">Active projects</option>
+              <option value="ARCHIVED">Archived projects</option>
+            </$StatusSelect>
+          </FormField>
           <Button type="submit">Search</Button>
         </$SearchForm>
         <$ToolbarActions>

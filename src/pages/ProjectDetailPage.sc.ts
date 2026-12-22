@@ -97,6 +97,16 @@ export const $ReadOnlyNotice = styled.p`
   font-size: ${({ theme }) => theme.font.size.sm};
 `
 
+export const $ArchivedNotice = styled.p`
+  margin: 0;
+  padding: ${({ theme }) => theme.space.md};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: ${({ theme }) => theme.colors.surfaceMuted};
+  color: ${({ theme }) => theme.colors.textMuted};
+  font-size: ${({ theme }) => theme.font.size.sm};
+`
+
 export const $BackLink = styled(Link)`
   align-self: flex-start;
   color: ${({ theme }) => theme.colors.brand};

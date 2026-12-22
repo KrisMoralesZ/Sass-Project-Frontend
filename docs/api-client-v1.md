@@ -97,6 +97,24 @@ const login = useMutation({
 
 Set the tenant header with `setActiveOrganizationId(id)` from `@/features/organizations`. Clear happens on logout / failed refresh. Full switcher UI is Phase 2.
 
+## Project access contract (task 4.2)
+
+Project requests are organization-scoped and must only run when an active
+organization id is available. `GET /projects` defaults to `status=ACTIVE`;
+pass `status=ARCHIVED` to request archived projects explicitly. The response
+includes the existing `status` field and does not include project membership or
+private/public visibility fields in v1.
+
+Treat project errors distinctly:
+
+- `403` means the active member lacks the required organization-level
+  `project:*` permission or mutation ownership/admin rights.
+- `404` means the project is missing, soft-deleted, or outside the active
+  organization; do not reveal which case occurred.
+
+Project API helpers live under `src/features/projects/api/` and must continue
+to use `apiClient` with organization-qualified TanStack Query keys.
+
 ## Smoke helper
 
 A minimal live call lives at `src/features/auth/api/get-current-user.ts` for Phase 1 to reuse (`GET /auth/me`). Do not wire it into screens until auth UI lands.

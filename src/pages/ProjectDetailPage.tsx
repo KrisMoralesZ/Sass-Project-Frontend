@@ -30,6 +30,7 @@ import { describeProjectDetailLoadError } from '@/features/projects/projects-err
 import { paths } from '@/routes/paths'
 import {
   $Actions,
+  $ArchivedNotice,
   $BackLink,
   $Card,
   $Form,
@@ -194,6 +195,12 @@ const ProjectDetailPage: FC = () => {
     <$Page>
       {header}
       <$Card>
+        {project.status === 'ARCHIVED' ? (
+          <$ArchivedNotice role="status">
+            This project is archived. It is hidden from the default project
+            list; restore it to return it to active project workflows.
+          </$ArchivedNotice>
+        ) : null}
         <$Meta>
           <$MetaItem>
             <dt>Project ID</dt>
