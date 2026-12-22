@@ -178,6 +178,28 @@ describe('ProjectsPage', () => {
       page: 1,
       limit: 20,
       search: 'website',
+      status: 'ACTIVE',
+      sortBy: 'createdAt',
+      sortOrder: 'DESC',
+    })
+  })
+
+  it('requests archived projects when the status filter changes', async () => {
+    const user = userEvent.setup()
+    mockReadyQuery()
+
+    renderPage()
+
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Project status' }),
+      'ARCHIVED',
+    )
+
+    expect(useListProjects).toHaveBeenLastCalledWith('org-1', {
+      page: 1,
+      limit: 20,
+      search: undefined,
+      status: 'ARCHIVED',
       sortBy: 'createdAt',
       sortOrder: 'DESC',
     })

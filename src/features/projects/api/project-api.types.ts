@@ -27,6 +27,7 @@ export interface Project {
 
 export interface ListProjectsQuery extends ListQuery {
   sortBy?: ProjectSortField
+  status?: ProjectStatus
 }
 
 export type ListProjectsResponse = PaginatedResult<Project>

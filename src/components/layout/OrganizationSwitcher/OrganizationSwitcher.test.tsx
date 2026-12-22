@@ -111,6 +111,7 @@ describe('OrganizationSwitcher — query invalidation on organization change', (
     expect(predicate(makeQuery(['organizations', 'org-2']))).toBe(true)
     expect(predicate(makeQuery(['projects', 'org-1']))).toBe(true)
     expect(predicate(makeQuery(['projects', 'org-2', {}]))).toBe(true)
+    expect(predicate(makeQuery(['projects', 'org-1', 'project-1']))).toBe(true)
     expect(predicate(makeQuery(['boards', 'org-1', 'board-1']))).toBe(true)
     expect(predicate(makeQuery(['issues', 'org-1']))).toBe(true)
     expect(predicate(makeQuery(['members', 'org-1']))).toBe(true)

@@ -52,6 +52,7 @@ type Scenario =
   | 'loading'
   | 'no-workspace'
   | 'load-error'
+  | 'forbidden'
   | 'not-found'
   | 'read-only'
   | 'owner'
@@ -70,7 +71,10 @@ function mockScenario(scenario: Scenario) {
     scenario === 'no-workspace' ? null : 'org-1',
   )
 
-  const isLoadError = scenario === 'load-error' || scenario === 'not-found'
+  const isLoadError =
+    scenario === 'load-error' ||
+    scenario === 'forbidden' ||
+    scenario === 'not-found'
   vi.mocked(useProject).mockReturnValue(
     (scenario === 'loading'
       ? {
@@ -92,7 +96,13 @@ function mockScenario(scenario: Scenario) {
                     statusCode: 404,
                     message: 'Project not found',
                   })
-                : new Error('Network unavailable'),
+                : scenario === 'forbidden'
+                  ? new ApiError({
+                      code: ErrorCode.FORBIDDEN,
+                      statusCode: 403,
+                      message: 'Missing project:read permission.',
+                    })
+                  : new Error('Network unavailable'),
             refetch,
           }
         : {
@@ -252,6 +262,15 @@ export const NotFound: Story = {
   },
 }
 
+export const Forbidden: Story = {
+  parameters: { projectDetailScenario: 'forbidden' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alert')).toHaveTextContent(
+      'You cannot view this project',
+    )
+  },
+}
+
 export const ReadOnly: Story = {
   parameters: { projectDetailScenario: 'read-only' },
   play: async ({ canvas }) => {
@@ -276,6 +295,9 @@ export const OwnerCanEdit: Story = {
 export const ArchivedWithoutDescription: Story = {
   parameters: { projectDetailScenario: 'archived' },
   play: async ({ canvas }) => {
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      'This project is archived',
+    )
     await expect(canvas.getByRole('combobox', { name: 'Status' })).toHaveValue(
       'ARCHIVED',
     )
@@ -350,5 +372,13 @@ export const BackToProjects: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Back to projects' }),
     ).toHaveAttribute('href', '/projects')
+  },
+}
+
+export const ProjectBoardsLink: Story = {
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('link', { name: 'View project boards' }),
+    ).toHaveAttribute('href', '/projects/project-1/boards')
   },
 }

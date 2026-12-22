@@ -65,6 +65,16 @@ export const $SearchField = styled.div`
   flex: 1;
 `
 
+export const $StatusSelect = styled.select`
+  min-height: 2.5rem;
+  padding: ${({ theme }) => theme.space.sm} ${({ theme }) => theme.space.md};
+  border: 1px solid ${({ theme }) => theme.colors.borderStrong};
+  border-radius: ${({ theme }) => theme.radii.md};
+  background: ${({ theme }) => theme.colors.surface};
+  color: ${({ theme }) => theme.colors.text};
+  font: inherit;
+`
+
 export const $ToolbarActions = styled.div`
   display: flex;
   align-items: center;

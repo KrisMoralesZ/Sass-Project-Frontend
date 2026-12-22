@@ -226,3 +226,15 @@ export const Archived: Story = {
     ).toBeVisible()
   },
 }
+
+export const ArchivedFilter: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.selectOptions(
+      canvas.getByRole('combobox', { name: 'Project status' }),
+      'ARCHIVED',
+    )
+    await expect(
+      canvas.getByRole('combobox', { name: 'Project status' }),
+    ).toHaveValue('ARCHIVED')
+  },
+}
